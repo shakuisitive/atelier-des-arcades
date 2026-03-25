@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary — Dusty French Blue #7DA5B8 */
+    --primary: 199 28% 61%;
+    --primary-foreground: 0 0% 100%;
+    --primary-tint-1: 200 35% 71%;
+    --primary-tint-2: 199 38% 80%;
+    --primary-tint-3: 200 40% 90%;
+    --primary-shade-1: 199 26% 48%;
+    --primary-shade-2: 197 33% 35%;
+    --primary-shade-3: 197 43% 25%;
+
+    /* Secondary — Blush Peach #E2A990 */
+    --secondary: 18 56% 73%;
+    --secondary-foreground: 240 26% 14%;
+    --secondary-tint-1: 18 58% 81%;
+    --secondary-tint-2: 19 55% 87%;
+    --secondary-tint-3: 20 50% 95%;
+    --secondary-shade-1: 16 47% 62%;
+    --secondary-shade-2: 14 37% 47%;
+
+    /* Accent — Antique Brass Gold #C49A3C */
+    --accent: 42 54% 51%;
+    --accent-foreground: 240 26% 14%;
+    --accent-tint-1: 42 52% 60%;
+    --accent-tint-2: 41 52% 71%;
+    --accent-tint-3: 40 52% 83%;
+    --accent-shade-1: 43 58% 38%;
+    --accent-shade-2: 38 63% 26%;
+
+    /* Neutral — Marble Cream #F7F4F0 */
+    --background: 33 43% 96%;
+    --foreground: 240 26% 14%;
+    --neutral-shade-1: 30 18% 91%;
+    --neutral-shade-2: 30 14% 82%;
+    --neutral-shade-3: 27 13% 71%;
+
+    --ink: 240 26% 14%;
+    --ink-soft: 197 33% 35%;
+    --body-muted: 0 0% 24%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 26% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 26% 14%;
+    --muted: 30 18% 91%;
+    --muted-foreground: 197 33% 35%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 19 55% 87%;
+    --input: 19 55% 87%;
+    --ring: 199 28% 61%;
+    --radius: 1rem;
+
+    --band-blue-text: 0 0% 100%;
+    --band-blue-text-soft: 33 43% 96%;
+
+    --sidebar-background: 197 43% 25%;
+    --sidebar-foreground: 33 43% 96%;
+    --sidebar-primary: 199 28% 61%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 54% 51%;
+    --sidebar-accent-foreground: 240 26% 14%;
+    --sidebar-border: 199 26% 48%;
+    --sidebar-ring: 199 28% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2 {
+    font-family: "Playfair Display", serif;
+  }
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Cormorant Garamond", serif;
+  }
+}
+
+@layer components {
+  .section-label-gold {
+    @apply flex items-center justify-center gap-4 w-full max-w-2xl mx-auto mb-4;
+  }
+  .section-label-gold::before,
+  .section-label-gold::after {
+    content: "";
+    @apply flex-1 h-px max-w-[4rem] sm:max-w-[6rem] bg-accent shrink-0;
+  }
+  .section-label-gold span {
+    @apply text-[0.65rem] sm:text-xs font-body font-semibold tracking-[0.35em] uppercase text-accent whitespace-nowrap;
+  }
+
+  .arch-image-mask {
+    overflow: hidden;
+    border-top-left-radius: 50% 45%;
+    border-top-right-radius: 50% 45%;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+  }
+
+  .card-service {
+    @apply bg-card border-[1.5px] border-secondary-tint2 rounded-2xl shadow-md transition-all duration-300 text-card-foreground;
+    @apply hover:shadow-lg hover:border-secondary-tint1;
+    box-shadow: 0 4px 24px hsl(199 28% 61% / 0.08);
+  }
+  .card-service:hover {
+    box-shadow:
+      0 0 0 2px hsl(42 54% 51% / 0.35) inset,
+      0 8px 32px hsl(199 28% 61% / 0.12);
+  }
+
+  /* Calendar — generous circular selection (sync with --rdp-cell-size on Calendar) */
+  .rdp {
+    --rdp-accent-color: hsl(var(--primary));
+    --rdp-background-color: hsl(var(--card));
+    --rdp-selected-color: hsl(var(--primary-foreground));
+  }
+  .rdp-button_reset.rdp-day_selected,
+  .rdp-day_selected,
+  button.rdp-day_selected {
+    border-radius: 9999px !important;
+    background-color: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    min-width: var(--rdp-cell-size, 3rem) !important;
+    min-height: var(--rdp-cell-size, 3rem) !important;
+    width: var(--rdp-cell-size, 3rem) !important;
+    height: var(--rdp-cell-size, 3rem) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-radius 0.2s ease,
+      transform 0.2s ease;
+  }
+  .rdp-day_selected:hover,
+  .rdp-day_selected:focus-visible {
+    border-radius: 9999px !important;
+    background-color: hsl(var(--primary-shade-1)) !important;
+    color: hsl(var(--primary-foreground)) !important;
+  }
+
+  /* Paper grain — very subtle site texture (below nav / content) */
+  .site-canvas {
+    isolation: isolate;
+  }
+  .site-canvas::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Inputs & textareas — white/cream field, dark text, readable placeholder */
+  .field-surface {
+    @apply bg-card text-ink border-input;
+  }
+  .field-surface::placeholder {
+    color: #888888;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+  .font-subheading {
+    font-family: "Cormorant Garamond", serif;
+  }
+  .font-body {
+    font-family: "Nunito", sans-serif;
+  }
+  .text-ink {
+    color: hsl(var(--ink));
+  }
+  .text-ink-soft {
+    color: hsl(var(--ink-soft));
+  }
+  .text-body-muted {
+    color: hsl(var(--body-muted));
+  }
+}
